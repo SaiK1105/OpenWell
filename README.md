@@ -1,20 +1,52 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# OpenWell
 
-# Run and deploy your AI Studio app
+> OpenWell is a modern, comprehensive web application that provides confidential and accessible mental health support. It includes self-assessments, an AI mental-health chat, curated resources, and a counsellor booking flow.
 
-This contains everything you need to run your app locally.
+## Features
+- **Secure Authentication** — Email/password auth powered by Supabase with protected routes for sensitive pages.
+- **AI Mental Health Chat** — An empathetic chatbot powered by Supabase Edge Functions and contextual risk assessment.
+- **Mental Health Assessments** — Includes standard tools such as PHQ-9 and GAD-7.
+- **Curated Resources** — Articles, audio sessions, videos and PDFs categorized by topic.
+- **Counsellor Booking** — Browse counsellors and schedule simulated sessions.
+- **Anonymous Mode** — Random User Id login.
+- **Multi-language Support** — i18n for English, Hindi, Kashmiri, and Dogri.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1Vt2dLXA3epwLJnJDbdgEN3VtsaKHLIcz
+## Tech Stack
+- Frontend: React + TypeScript + Vite
+- Styling: Tailwind CSS + shadcn/ui
+- Backend: Supabase (Auth, Database, Real-time, Edge Functions)
+- Routing: React Router DOM
 
-## Run Locally
+## Getting Started
+### Prerequisites
+- Node.js v18+ and `npm` installed
+- A Supabase project (see `supabase/migrations`)
 
-**Prerequisites:**  Node.js
+### Installation
+```bash
+git clone <YOUR_GIT_URL>
+cd <YOUR_PROJECT_NAME>
+npm install
+```
 
+### Environment variables
+Create a `.env` file at the project root and add your keys (Vite requires `VITE_` prefix for client-side envs):
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```env
+VITE_SUPABASE_URL="https://your-project.supabase.co"
+VITE_SUPABASE_PUBLISHABLE_KEY="your-public-anon-key"
+```
+
+### Run the app
+```bash
+npm run dev
+```
+
+Open the URL printed by Vite (commonly `http://localhost:5173`).
+
+## Notes
+- If you see TypeScript errors about `import.meta.env`, ensure `vite-env.d.ts` exists at the project root (this project includes one).
+- If the dev server complains it "can't find .env", make sure you run the command from the project root (where `package.json` and `.env` are located).
+
+## License
+This project is provided as-is. Add your license information here.
